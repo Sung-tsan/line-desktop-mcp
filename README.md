@@ -29,7 +29,7 @@
 > - `manifest.json` and the HTTP examples below point at the upstream npm package, not at
 >   this fork. Dependencies have known advisories (`npm audit`) and were not updated.
 >
-> The last commit only removed an unauthenticated test server (`src/http-server.js`) and
+> The archiving commits only removed an unauthenticated test server (`src/http-server.js`) and
 > stopped the packaging scripts from bundling `src/scan/state/` (chat data and the push
 > token). `src/scan/state/` holds private data when the scanner has run: never share it.
 >
