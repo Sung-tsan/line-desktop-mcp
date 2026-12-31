@@ -1,5 +1,43 @@
 # LINE Desktop MCP
 
+> ## ⚠️ Archived fork — no longer maintained (2026-12-31)
+>
+> The fork maintainer stopped using this project in September 2026 and has moved to a
+> different tool. Nothing here will be fixed. The code stays up for reference only.
+> If you want a maintained version, use the upstream project,
+> [dtwang/line-desktop-mcp](https://github.com/dtwang/line-desktop-mcp).
+>
+> Two independent code reviews in December 2026 found problems that were **not** fixed
+> before archiving. Please read them before you run anything from this fork:
+>
+> - **HTTP mode (`--http-mode`) is not safe to expose.** On loopback it needs no token,
+>   it answers with `Access-Control-Allow-Origin: *`, it does not check `Host`/`Origin`
+>   (DNS rebinding), and it logs every request header, including `Authorization`.
+> - **The send tools can type into the wrong chat.** Chat matching is a substring match
+>   on the whole sidebar row, an unverifiable title is let through, and a failed step
+>   does not stop the paste and Enter. Concurrent sends are not locked.
+> - **The OCR scanner can record one chat under another chat's name.** A room that could
+>   not be verified after the click is still read, saved and pushed.
+> - **A broken `blocklist.json` is treated as an empty blocklist**, so excluded chats are
+>   read. The `excludeOfficialAccountsTab` setting is parsed but never used.
+> - **The scanner loses messages.** It reads one screen per chat, drops short messages
+>   that contain a time such as "明天10:00開會", advances its watermark when rooms failed,
+>   and writes its state files non-atomically.
+> - **Windows:** the chat name is inserted into the AutoHotkey script unescaped.
+> - **`main` before this commit had no abort switch, watchdog or tests**; those exist only
+>   from the `ax-first` work onward.
+> - `manifest.json` and the HTTP examples below point at the upstream npm package, not at
+>   this fork. Dependencies have known advisories (`npm audit`) and were not updated.
+>
+> The last commit only removed an unauthenticated test server (`src/http-server.js`) and
+> stopped the packaging scripts from bundling `src/scan/state/` (chat data and the push
+> token). `src/scan/state/` holds private data when the scanner has run: never share it.
+>
+> **繁體中文摘要：** 這個 fork 已於 2026-12-31 封存，不再維護，程式碼僅供參考。上面列的
+> 問題（HTTP 模式不安全、傳訊可能送錯聊天室、掃描可能把內容記到別的聊天室名下、
+> blocklist 壞掉會靜默失效、掃描會漏訊息、Windows 版有注入問題）在封存前都**沒有修**。
+> 要用請改用上游專案，執行前請先讀完上面的清單。
+
 [English](#english) | [繁體中文](#繁體中文)
 
 ---

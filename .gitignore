@@ -6,19 +6,21 @@ native/ocr
 native/winid
 native/input
 
-# runtime state with real chat data (never commit)
-src/scan/state/blocklist.json
-src/scan/state/seen-chats.json
-src/scan/state/last-scan.json
-src/scan/state/scan-meta.json
-src/scan/state/chatlist-snapshot.txt
+# runtime state with real chat data, the DIKW bearer token and the retry queue (never commit).
+# Everything in the state dir is ignored unless it is an example file.
+src/scan/state/*
+!src/scan/state/*.example.json
+!src/scan/state/.npmignore
+!src/scan/state/out/
 src/scan/state/out/*
 !src/scan/state/out/.gitkeep
-src/scan/state/ABORT
 
-# DIKW push config (contains bearer token) and offline retry queue
-src/scan/state/dikw.json
-src/scan/state/outbox.json
+# secrets, chat logs (CHAT_LOG_ON) and packaged builds
+.env
+.env.*
+logs/
+*.mcpb
+*.tgz
 
 # os / editor
 .DS_Store

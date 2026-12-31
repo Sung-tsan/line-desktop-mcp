@@ -100,8 +100,14 @@ async function buildMCPB() {
   }
   
   // 加入 src 目錄
-  archive.directory(join(projectRoot, 'src'), 'src');
-  console.log('✅ Added: src/');
+  // src/scan/state holds real chat data and the DIKW bearer token: ship only the example files.
+  archive.glob('**/*', {
+    cwd: join(projectRoot, 'src'),
+    dot: false,
+    ignore: ['scan/state/**'],
+  }, { prefix: 'src' });
+  archive.glob('*.example.json', { cwd: join(projectRoot, 'src', 'scan', 'state') }, { prefix: 'src/scan/state' });
+  console.log('✅ Added: src/ (without scan/state runtime data)');
   
   // 加入 scripts 目錄
   archive.directory(join(projectRoot, 'scripts'), 'scripts');

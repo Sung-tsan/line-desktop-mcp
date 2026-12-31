@@ -1,6 +1,7 @@
 {
   "name": "line-desktop-mcp",
   "version": "1.2.0-ax.1",
+  "private": true,
   "description": "MCP Server for LINE Desktop Automation via GUI scripting",
   "main": "./src/server.js",
   "bin": {
